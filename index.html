@@ -959,10 +959,12 @@ button.ujian-btn{border:none;cursor:pointer;font-family:inherit;}
 :is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.mkcard,.pstat,.pkc,.wsc,.spkc,.rc,.res,.icard,.ach-foto-card){background:#F7F9FC;border-color:var(--border)}
 :is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.pkc,.rc){border-left-color:var(--gold)}
 #pg-pengabdian .pstat{border-top-color:var(--gold)}:is(#pg-pengabdian,#pg-petanque) .wsc{border-left-color:var(--sky)}
-:is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.etabs,.ptabs){background:#E8F3FB}
-:is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.etab,.ptab):not(.on){color:#1F5590}
-:is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.etab,.ptab):hover:not(.on){background:#fff;color:#0D2B4E}
-:is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.etab,.ptab).on{color:#0D2B4E}
+/* tombol tab: putih bergaris saat tidak aktif, biru tua dengan garis emas saat aktif (Wira 2027-01-02: tombol harus lebih jelas; sama untuk saringan Publikasi dan Ujian) */
+:is(.etabs,.ptabs){gap:8px;background:none;border-radius:0;padding:3px 3px 6px;margin-left:-3px}
+:is(.etab,.ptab,.pfbtn,.ujian-fbtn){font-family:inherit;min-height:44px;padding:0 18px;font-size:.86rem;cursor:pointer;font-weight:600;letter-spacing:.01em;border:1.5px solid #7C9DBF;border-radius:6px;background:#fff;color:#0D2B4E}
+:is(.etab,.ptab,.pfbtn,.ujian-fbtn):hover:not(.on,.pfon,.ujian-fon){background:#E8F3FB;border-color:#0D2B4E;color:#0D2B4E}
+:is(.etab,.ptab).on,.pfbtn.pfon,.ujian-fbtn.ujian-fon{background:#0D2B4E;border-color:#0D2B4E;border-bottom:3px solid #E8C656;padding-top:1.5px;color:#fff}
+:is(.etab,.ptab,.pfbtn,.ujian-fbtn):focus-visible{outline:2px solid #2563A8;outline-offset:1px}
 :is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.tdc,.pkpl,.wsau,.spkev,.pkau,.rese,.ach-foto-ev){color:#4A6078}
 :is(#pg-pengalaman,#pg-pengabdian,#pg-petanque) :is(.ty,.pkno,.rcper,.ach-foto-yr){color:#856404}
 #pg-pengalaman .ti{border-bottom-color:#DCE8F2}#pg-pengalaman .td{border-color:#fff;box-shadow:0 0 0 1px var(--gold)}
