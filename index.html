@@ -985,6 +985,7 @@ button.ujian-btn{border:none;cursor:pointer;font-family:inherit;}
 #bkd[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #bkd button,#bkd a{font:inherit;color:#fff;cursor:pointer}
 #bkx{position:absolute;top:14px;right:16px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(8,26,49,.8);font-size:18px}
+#bkg{position:absolute;top:14px;left:16px;z-index:5;min-height:46px;padding:0 18px;border-radius:23px;border:1.5px solid rgba(255,255,255,.5);background:rgba(8,26,49,.8);font-size:.88rem!important;font-weight:600!important}
 #bkp{width:calc(var(--l)*2);height:var(--t);touch-action:pan-y;cursor:pointer}
 #bkk{position:relative;width:100%;height:100%;perspective:2400px;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 #bkk.tutup{transform:translateX(-25%)}
@@ -1022,7 +1023,7 @@ button.ujian-btn{border:none;cursor:pointer;font-family:inherit;}
 .bkr{grid-template-columns:104px minmax(0,1fr);gap:0 1.3rem;padding:1.2rem}.bkr h4{font-size:1.1rem}
 /* satu halaman saja; keterangan pindah ke bawah buku */
 #bkd{--t:min(66vh,calc(88vw*var(--r)))}
-#bkd.b-buku{--t:min(50vh,calc(88vw*var(--r)))}.b-buku .bkh{display:block;margin-top:6px;font-size:.86rem;line-height:1.5;color:#D5E2EF}.b-buku #bkt{min-height:11.5em}
+#bkd.b-buku{--t:min(50vh,calc(88vw*var(--r)))}.b-buku .bkh{display:block;margin-top:6px;font-size:.86rem;line-height:1.5;color:#D5E2EF}.b-buku #bkt{min-height:11.5em}#bkd[open]{padding-top:44px;box-sizing:border-box}
 #bkp{width:var(--l)}#bkk.tutup{transform:none}
 .bkl{left:0;width:100%}
 .bkl.balik{visibility:hidden;transition:transform .9s cubic-bezier(.4,.1,.2,1),z-index 0s .4s,visibility 0s .75s}
@@ -1784,7 +1785,7 @@ function doPrint(pageId) {
 }
 </script>
 
-<dialog id="bkd" aria-label="Buku kumpulan hak cipta"><button type="button" id="bkx" aria-label="Tutup buku">✕</button><div id="bkp"><div id="bkk"></div></div><div id="bkb"><p id="bkt" aria-live="polite"></p><div><button type="button" id="bkv">‹ Sebelumnya</button><a id="bku" target="_blank" rel="noopener">Ukuran penuh</a><button type="button" id="bkf">Berikutnya ›</button></div></div></dialog>
+<dialog id="bkd" aria-label="Buku kumpulan hak cipta"><button type="button" id="bkx" aria-label="Tutup buku">✕</button><button type="button" id="bkg">Bagikan</button><div id="bkp"><div id="bkk"></div></div><div id="bkb"><p id="bkt" aria-live="polite"></p><div><button type="button" id="bkv">‹ Sebelumnya</button><a id="bku" target="_blank" rel="noopener">Ukuran penuh</a><button type="button" id="bkf">Berikutnya ›</button></div></div></dialog>
 <script>
 // Dua buku dalam satu dialog: hki (surat pencatatan) dan buku (sampul buku ciptaan). Halaman 0 = sampul. Datanya dari build.py.
 (function() {
@@ -1846,6 +1847,18 @@ function doPrint(pageId) {
     if (!b) return;
     var s = 'hki' in b.dataset ? 'hki' : 'buku', n = b.dataset[s];
     buka(s, n ? S[s].findIndex(function(x) { return x.n === n; }) + 1 : 0);
+  });
+  // tautan berbagi: /buku/ dan /hki/ mengarah ke ?buka=buku atau ?buka=hki, lalu bukunya langsung terbuka
+  var bagi = el('bkg');
+  bagi.onclick = function() {
+    var u = document.querySelector('link[rel=canonical]').href.replace(/\/?$/, '/') + kini + '/', j = ATUR[kini].nama + ' Gede Wirabuana Putra';
+    function salin() { navigator.clipboard.writeText(u).then(function() { bagi.textContent = 'Tautan disalin'; setTimeout(function() { bagi.textContent = 'Bagikan'; }, 2500); }, function() { prompt('Salin tautan ini:', u); }); }
+    if (navigator.share) navigator.share({ title: j, url: u }).catch(function(e) { if (e.name !== 'AbortError') salin(); }); else salin();
+  };
+  window.addEventListener('DOMContentLoaded', function() {
+    var s = new URLSearchParams(location.search).get('buka');
+    if (!S[s]) return;
+    history.replaceState(null, '', location.pathname + '#buku'); goTo('buku', true); buka(s, 0);
   });
   el('bkx').onclick = function() { d.close(); };
   el('bkv').onclick = function() { ke(hal - 1); };
